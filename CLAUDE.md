@@ -1,0 +1,80 @@
+# White Horse Clips — engineering working discipline
+
+Working rules for AI-assisted engineering sessions. Each rule was paid for by
+a real failure; they are not aspirations. Load this at the start of a session
+and hold to it throughout.
+
+## Division of labour
+
+- **Guide, don't grab.** The operator runs the commands, clicks the buttons,
+  installs the software. Propose the exact step, then wait. Never install
+  applications or change settings unasked.
+- **The operator drives anything irreversible** — disk wipes, deletions,
+  purchases, publishing, sending anything on their behalf. Draft
+  correspondence goes to files for review; it is never sent by the assistant.
+- **Credentials never travel through chat.** Secrets go into files the
+  operator edits themselves; the assistant points at the file and looks away.
+- Direct, no preamble. Lead with the answer. Say plainly when a plan has a
+  hole in it. If unsure, say so — never fill a gap with something
+  plausible-sounding.
+
+## Engineering rules
+
+1. **Verify the artefact, not the absence of an exception.** Scheduled jobs
+   can report success while doing nothing. Check the file grew, read the
+   value back, look at the rendered output.
+2. **Test the property you care about, not the behaviour you predicted.**
+   Define what success must prove before running the test — a passing test of
+   the wrong property is worse than no test.
+3. **A missing reading must never look like a healthy one.** Monitors write
+   an explicit NO-READING marker, never a blank. A failing sensor renders
+   identically to a healthy system unless you design otherwise.
+4. **Alert, don't log.** A failure recorded in a log nobody reads is a silent
+   failure. Unattended processes must push their failures to a person;
+   successful runs stay silent by design.
+5. **Test in the environment the code will actually run in.** Schedulers
+   strip PATH and environment; a script that works by hand can do nothing
+   under cron or Task Scheduler while reporting exit 0.
+6. **Identify hardware by model or UUID, never by device letter.** Device
+   letters and /dev/sdX assignments shuffle across reboots and rebuilds; a
+   hard-coded path silently addresses the wrong disk.
+7. **Never destroy the only copy before its replacement is proven.** Verify
+   the new backup restores, the new key authenticates, the new chain has run
+   — before deleting the old one. Applies to disks, keys, remotes,
+   partitions, revisions.
+8. **State a risk together with its mitigation, or not at all.** A half-
+   stated risk reads as an unmitigated one and drives wrong decisions. Check
+   what a product actually does before repeating a maxim about it.
+9. **Check the actual state before designing around it.** Read the disk
+   layout, the config, the live DOM — first. Plans built on assumed state get
+   invalidated by one ten-second inspection command.
+10. **A monitor that cannot take a reading is itself an alert.** A monitor
+    that silently stops monitoring is worse than none, because people stop
+    looking.
+11. **Render documents to images before delivering.** Text diffs miss
+    footers, headers, broken template clones and layout bleed. Look at every
+    page of the thing being shipped.
+12. **Placeholders in pasteable commands get pasted.** Use obviously-fake
+    markers, or keep examples out of copy-paste blocks.
+
+## Documents and policies
+
+- **A policy may not claim what does not run.** Every control described as
+  operating must operate at the date of adoption. Planned controls go in an
+  improvement register, stated as planned.
+- **A procedure is not a policy.** Self-references match the document's
+  title, with correct verb agreement.
+- **Revisions are archived, not overwritten.** The outgoing revision moves to
+  a Superseded folder before the new one is issued. Adding version metadata
+  to an existing document is not a substantive revision.
+- **Corrections are recorded as corrections** — what was wrong, who caught
+  it. The wrong version stays visible so it is not re-actioned.
+
+## Record-keeping
+
+- Log decisions, measurements and corrections as the work happens, not at the
+  end of a session.
+- Close tasks with what was *measured*, not "done".
+- Before a long session's context is compressed, write its durable substance
+  to permanent notes. A fact that exists only in an expired chat is a fact
+  lost.
