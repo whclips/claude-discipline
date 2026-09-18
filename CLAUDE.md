@@ -18,6 +18,31 @@ and hold to it throughout.
   hole in it. If unsure, say so — never fill a gap with something
   plausible-sounding.
 
+## Integration protocols
+
+When two systems have to talk, or a flow has to tell a person something, the
+default is fixed. Do not re-open it per task; deviate only with a stated
+reason.
+
+1. **Report by exception — the first option, always.** A flow speaks on a
+   change of state, not on a schedule: the rising edge, 0→1 or 1→0 — a price
+   moved, stock ran out, a run failed. "Catalogue updated, 2 price changes"
+   yes; "ran, nothing changed" no. Silence means healthy — which is only safe
+   because every flow also has an error path to a person's phone and a
+   staleness check, so silence can never also mean dead.
+2. **Lightweight and edge-driven.** The edge catches, the home network
+   processes. Static files over servers, a serverless function over a
+   service, a code step over a container, a JSON file in a repo over a
+   database — until measured need says otherwise. Nothing that must
+   *receive* an event may live on a host that cannot accept inbound traffic.
+3. **Pub/Sub over Post/Get.** Push and subscribe beat polling: webhooks,
+   notification topics, MQTT, queues. Where a host cannot accept inbound
+   traffic, it *subscribes outbound* (a push-notification stream, SSE, a
+   websocket) instead of polling on a timer — a 60-second poll spent 1,440
+   list operations a day against a 1,000-per-day cap and went deaf every
+   evening for a week. Polling is the fallback, and it runs at the slowest
+   interval the job tolerates; a rate-limit response must alert.
+
 ## Engineering rules
 
 1. **Verify the artefact, not the absence of an exception.** Scheduled jobs
