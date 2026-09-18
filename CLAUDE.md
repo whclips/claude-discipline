@@ -57,6 +57,39 @@ and hold to it throughout.
 12. **Placeholders in pasteable commands get pasted.** Use obviously-fake
     markers, or keep examples out of copy-paste blocks.
 
+## Context hygiene
+
+Tokens are a resource like any other. Command output that is long and says
+almost nothing — installs, builds, test runs, image pulls, anything with a
+progress bar — must not reach the model's context whole. A pre-execution hook
+on the shell tools rewrites such commands so only the lines that matter come
+back: error and failure lines as they occur, plus the final lines that carry
+the summary. Three properties make the filter safe to leave on:
+
+- **Short output is never filtered.** Below a fixed line count (40 here) the
+  whole output passes through untouched. Commands whose output *is* the
+  answer — status, listings, API responses — are not on the noisy list.
+- **Nothing is destroyed.** The complete output is always written to a log
+  file and its path is printed. A filtered result is not the whole story;
+  when a failure is not explained by what was shown, read the log before
+  guessing.
+- **The real exit code is preserved.** A failing install still fails.
+
+Rules that follow from having it:
+
+1. **The filter is part of the install.** When a new package manager, build
+   tool or test runner arrives on a machine, its noisy commands go onto the
+   filter's list as part of installing it — not afterwards, not "if it becomes
+   a problem". Test the hook's decision on the new command before declaring
+   the install done.
+2. **Don't work around it.** No piping a noisy command through `cat` or `tail`
+   to see everything; an explicit pipe switches the filter off, deliberately,
+   because a pipe is a specific ask. Read the log file instead.
+3. **Leave short commands alone.** The line threshold is the contract; do not
+   add patterns for commands whose output is short.
+
+Measured on install: a verbose package install of 159 lines returned 16.
+
 ## Documents and policies
 
 - **A policy may not claim what does not run.** Every control described as
